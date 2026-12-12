@@ -22,6 +22,8 @@ def paginate(client, path, params=None, limit=100, max_results=None):
     dict
         One item from the "items" list of each page.
     """
+    if max_results is not None and max_results < 1:  # asked for nothing
+        return
     offset = 1  # the API counts from 1, not 0
     count = 0
     while True:

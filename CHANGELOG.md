@@ -2,6 +2,15 @@
 
 <!--next-version-placeholder-->
 
+## v0.2.1 (12/12/2026)
+
+- Fix: functions no longer crash when the API returns no items (for example
+  a search with no hits); they return an empty table with the usual columns.
+- Fix: `max_results=0` returns nothing instead of one item.
+- Retries after a 429 wait as long as the server's `Retry-After` header asks.
+- A missing API key raises `AuthenticationError`, as the README says.
+- Document the `OpenLegClient` parameters; the User-Agent shows the real version.
+
 ## v0.2.0 (12/12/2026)
 
 - Add Senate floor calendars: `get_calendars`, `get_calendar_entries`.

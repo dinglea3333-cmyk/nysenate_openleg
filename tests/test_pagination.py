@@ -41,3 +41,11 @@ def test_empty_page_stops(client):
     responses.get(URL, json=page([], 1, 0))
     assert list(paginate(client, "/members/2025")) == []
     assert len(responses.calls) == 1
+
+
+def test_max_results_zero_sends_no_request():
+    class Client:
+        def _get(self, path, params):
+            raise AssertionError("should not send a request")
+
+    assert list(paginate(Client(), "/x", max_results=0)) == []

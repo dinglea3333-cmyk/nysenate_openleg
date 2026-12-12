@@ -2,6 +2,7 @@
 
 import os
 import time
+from importlib.metadata import version
 
 import requests
 
@@ -25,18 +26,55 @@ ERRORS = {
 }
 
 
+def retry_after(response):
+    """Return the seconds the server asks us to wait, or 0 if it does not say.
+
+    The Retry-After header is usually a number of seconds. It can also be
+    a date; we ignore that form and fall back to our own backoff.
+    """
+    try:
+        return float(response.headers.get("Retry-After", 0))
+    except ValueError:
+        return 0
+
+
 class OpenLegClient:
-    """Client for the NY Senate Open Legislation API."""
+    """Client for the NY Senate Open Legislation API.
+
+    One client sends its requests one after another, at most one every
+    ``min_interval`` seconds. Several clients that share a key do not
+    coordinate with each other.
+
+    Parameters
+    ----------
+    api_key : str, optional
+        Your API key. If None, it is read from the NYSENATE_API_KEY
+        environment variable.
+    timeout : float
+        Seconds to wait for a response before giving up.
+    min_interval : float
+        Smallest gap between two requests, in seconds.
+    max_retries : int
+        How many times to retry after a 429 (too many requests) or a 5xx
+        (server error) response. The wait doubles each time (1, 2, 4, ...
+        seconds), or follows the server's Retry-After header if it asks
+        for longer.
+
+    Raises
+    ------
+    AuthenticationError
+        If no API key is given or found in the environment.
+    """
 
     def __init__(self, api_key=None, timeout=30, min_interval=0.1, max_retries=3):
         self.api_key = api_key or os.environ.get("NYSENATE_API_KEY")
         if not self.api_key:
-            raise OpenLegError(
+            raise AuthenticationError(
                 "No API key found. Set the NYSENATE_API_KEY environment variable "
                 "or pass api_key=. Get a free key at https://legislation.nysenate.gov"
             )
         self.session = requests.Session()
-        self.session.headers["User-Agent"] = "nysenate_openleg/0.1.0"
+        self.session.headers["User-Agent"] = f"nysenate_openleg/{version('nysenate_openleg')}"
         self.timeout = timeout
         self.min_interval = min_interval
         self.max_retries = max_retries
@@ -80,7 +118,7 @@ class OpenLegClient:
             # 3. Retry on 429 and 5xx: wait 1, 2, 4, ... seconds, then try again
             if r.status_code == 429 or r.status_code >= 500:
                 if attempt < self.max_retries:
-                    time.sleep(2 ** attempt)
+                    time.sleep(max(2 ** attempt, retry_after(r)))
                     continue
                 if r.status_code == 429:
                     raise RateLimitError(

@@ -24,7 +24,8 @@ every time. This package does that for you:
 
 ## Installation
 
-From TestPyPI (pandas and requests come from PyPI):
+Requires Python 3.13 or later. From TestPyPI (pandas and requests come
+from PyPI):
 
 ```bash
 $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ nysenate_openleg
@@ -32,8 +33,8 @@ $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.or
 
 ## Getting an API key
 
-1. Go to <https://legislation.nysenate.gov> and sign up for a free API key.
-   The key arrives by email.
+1. Go to <https://legislation.nysenate.gov>, find **Sign up for an API Key**,
+   fill in the form, and click **Get API Key**. The key arrives by email.
 2. Store it in the environment variable `NYSENATE_API_KEY`, for example in
    your shell:
 
@@ -134,8 +135,13 @@ bill number that is not like `S1234` or `A567B`.
 
 The API allows 10 requests per second per key. The client waits at least
 `min_interval` seconds (default 0.1) between requests and retries up to
-`max_retries` times (default 3), waiting 1, 2, 4, ... seconds. Both can be
-changed: `OpenLegClient(min_interval=0.5, max_retries=5)`.
+`max_retries` times (default 3), waiting 1, 2, 4, ... seconds, or longer if
+the server's `Retry-After` header asks for it. Both can be changed:
+`OpenLegClient(min_interval=0.5, max_retries=5)`.
+
+The gap is kept within one client. Several clients (or programs) that use
+the same key do not know about each other, so give them a larger
+`min_interval`.
 
 ## Limitations
 

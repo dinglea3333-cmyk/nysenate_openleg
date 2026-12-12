@@ -127,3 +127,28 @@ def test_get_law_text_has_real_line_breaks(client, load):
     text = get_law_text(client, "EDN", "1")
     assert "\n" in text
     assert "\\n" not in text
+
+
+EMPTY = {"success": True, "total": 0, "offsetStart": 0, "offsetEnd": 0,
+         "limit": 100, "result": {"items": [], "size": 0}}
+
+
+@responses.activate
+def test_search_with_no_hits_returns_empty_table(client):
+    responses.get(BASE_URL + "/bills/search", json=EMPTY)
+    df = search_bills(client, "zzzzzz")
+    assert len(df) == 0
+    assert "print_no" in df.columns  # same columns as a full result
+
+
+@pytest.mark.parametrize("to_df", [
+    "members_to_df", "committees_to_df", "committee_members_to_df",
+    "bills_to_df", "bill_actions_to_df", "updates_to_df",
+    "calendars_to_df", "laws_to_df",
+])
+def test_tidy_functions_accept_no_items(to_df):
+    from nysenate_openleg import tidy
+
+    df = getattr(tidy, to_df)([])
+    assert len(df) == 0
+    assert len(df.columns) > 0

@@ -23,7 +23,7 @@ OK = {"success": True, "result": {"items": []}}
 
 def test_missing_key_gives_clear_error(monkeypatch):
     monkeypatch.delenv("NYSENATE_API_KEY", raising=False)
-    with pytest.raises(OpenLegError, match="NYSENATE_API_KEY"):
+    with pytest.raises(AuthenticationError, match="NYSENATE_API_KEY"):
         OpenLegClient()
 
 
@@ -113,3 +113,20 @@ def test_connection_error_does_not_show_key(client):
         client._get("/members/2025")
     assert "test-key" not in str(err.value)
     assert err.value.__cause__ is None
+
+
+@responses.activate
+def test_rate_limit_waits_as_long_as_server_asks(client, no_sleep):
+    responses.get(BASE_URL + "/x", status=429, headers={"Retry-After": "9"})
+    responses.get(BASE_URL + "/x", json={"success": True})
+    client._get("/x")
+    assert no_sleep == [9]  # not our own 1 second
+
+
+@responses.activate
+def test_retry_after_as_a_date_falls_back_to_backoff(client, no_sleep):
+    responses.get(BASE_URL + "/x", status=429,
+                  headers={"Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT"})
+    responses.get(BASE_URL + "/x", json={"success": True})
+    client._get("/x")
+    assert no_sleep == [1]

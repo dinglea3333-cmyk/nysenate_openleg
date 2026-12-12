@@ -37,7 +37,7 @@ def members_to_df(items):
     df = pd.json_normalize(items)
     df = df.reindex(columns=list(MEMBER_COLUMNS))  # keep only these columns
     df = df.rename(columns=MEMBER_COLUMNS)
-    df["chamber"] = df["chamber"].str.lower()  # 'SENATE' -> 'senate'
+    df["chamber"] = df["chamber"].astype("str").str.lower()  # 'SENATE' -> 'senate'
     return df
 
 
@@ -68,7 +68,7 @@ def committees_to_df(items):
     df = pd.json_normalize(items)
     df = df.reindex(columns=list(COMMITTEE_COLUMNS)).rename(columns=COMMITTEE_COLUMNS)
     df["n_members"] = [len(c["committeeMembers"]["items"]) for c in items]
-    df["chamber"] = df["chamber"].str.lower()
+    df["chamber"] = df["chamber"].astype("str").str.lower()
     return df
 
 
@@ -106,7 +106,7 @@ def committee_members_to_df(items):
     df = df.reindex(columns=list(COMMITTEE_MEMBER_COLUMNS)).rename(
         columns=COMMITTEE_MEMBER_COLUMNS
     )
-    df["title"] = df["title"].str.lower()  # 'CHAIR_PERSON' -> 'chair_person'
+    df["title"] = df["title"].astype("str").str.lower()  # 'CHAIR_PERSON' -> 'chair_person'
     return df
 
 
@@ -145,7 +145,7 @@ def bills_to_df(items):
     """
     df = pd.json_normalize(items)
     df = df.reindex(columns=list(BILL_COLUMNS)).rename(columns=BILL_COLUMNS)
-    df["chamber"] = df["chamber"].str.lower()
+    df["chamber"] = df["chamber"].astype("str").str.lower()
     # some resolutions have no sponsor; Int64 keeps whole numbers with missing values
     df["sponsor_id"] = df["sponsor_id"].astype("Int64")
     df["status_date"] = pd.to_datetime(df["status_date"])
@@ -182,7 +182,7 @@ def bill_actions_to_df(items):
     df = pd.json_normalize(items, record_path=["actions", "items"])
     df = df.reindex(columns=list(ACTION_COLUMNS)).rename(columns=ACTION_COLUMNS)
     df["date"] = pd.to_datetime(df["date"])
-    df["chamber"] = df["chamber"].str.lower()
+    df["chamber"] = df["chamber"].astype("str").str.lower()
     return df
 
 
@@ -302,7 +302,7 @@ def laws_to_df(items):
     """
     df = pd.json_normalize(items)
     df = df.reindex(columns=list(LAW_COLUMNS)).rename(columns=LAW_COLUMNS)
-    df["law_type"] = df["law_type"].str.lower()
+    df["law_type"] = df["law_type"].astype("str").str.lower()
     return df
 
 

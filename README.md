@@ -99,6 +99,8 @@ See the vignette in the documentation for all functions.
 | `get_bills(client, session, max_results=None)` | bill | `print_no` + `session`; `sponsor_id` = `member_id` |
 | `search_bills(client, term, session=None, max_results=100)` | bill | same as `get_bills` |
 | `get_bill_actions(client, print_no, session)` | action of a bill | `print_no` + `session` |
+| `get_bill_sponsors(client, print_no, session)` | sponsor or co-sponsor of a bill | `print_no` + `session`; `member_id` |
+| `get_bill_votes(client, print_no, session)` | senator's vote in one committee or floor vote | `print_no` + `session`; `member_id` |
 | `get_updates(client, start, end)` | changed bill | `print_no` + `session` |
 | `get_calendars(client, year)` | Senate floor calendar | `calendar_no` |
 | `get_calendar_entries(client, year, calendar_no)` | bill on a floor calendar | `print_no` + `session`; `calendar_no` |

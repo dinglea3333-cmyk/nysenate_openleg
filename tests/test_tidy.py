@@ -141,3 +141,33 @@ def test_law_tree_children_are_one_level_deeper(load):
     depth_of = dict(zip(df["location_id"], df["depth"]))
     children = df.dropna(subset=["parent"])
     assert (children["depth"] == children["parent"].map(depth_of) + 1).all()
+
+
+def test_bill_votes_to_df_one_row_per_member_per_vote(load):
+    from nysenate_openleg.tidy import VOTE_COLUMNS, bill_votes_to_df
+
+    bill = load("bill_S11_2025.json")["result"]
+    df = bill_votes_to_df(bill)
+    expected = sum(block["size"] for v in bill["votes"]["items"]
+                   for block in v["memberVotes"]["items"].values())
+    assert len(df) == expected
+    assert list(df.columns) == VOTE_COLUMNS
+    assert df.loc[df["vote_type"] == "floor", "committee"].isna().all()
+
+
+def test_bill_votes_to_df_with_no_votes_keeps_columns(load):
+    from nysenate_openleg.tidy import VOTE_COLUMNS, bill_votes_to_df
+
+    bill = load("bill_S11_2025.json")["result"]
+    bill["votes"] = {"items": [], "size": 0}
+    df = bill_votes_to_df(bill)
+    assert len(df) == 0
+    assert list(df.columns) == VOTE_COLUMNS
+
+
+def test_bill_sponsors_to_df_sponsor_first(load):
+    from nysenate_openleg.tidy import bill_sponsors_to_df
+
+    df = bill_sponsors_to_df(load("bill_S11_2025.json")["result"])
+    assert df["role"].tolist() == ["sponsor", "cosponsor", "cosponsor"]
+    assert df["member_id"].is_unique

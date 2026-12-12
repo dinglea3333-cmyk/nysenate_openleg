@@ -1,7 +1,12 @@
-"""Bills: list by session, keyword search, and action history."""
+"""Bills: list by session, keyword search, and details of one bill."""
 
 from .pagination import paginate
-from .tidy import bill_actions_to_df, bills_to_df
+from .tidy import (
+    bill_actions_to_df,
+    bill_sponsors_to_df,
+    bill_votes_to_df,
+    bills_to_df,
+)
 from .validators import check_session, parse_print_no
 
 
@@ -82,7 +87,53 @@ def get_bill_actions(client, print_no, session):
     pandas.DataFrame
         Columns: print_no, session, step, date, chamber, action.
     """
+    return bill_actions_to_df([_get_bill(client, print_no, session)])
+
+
+def get_bill_votes(client, print_no, session):
+    """Get the committee and floor votes on one bill, one row per member per vote.
+
+    Parameters
+    ----------
+    client : OpenLegClient
+        The client that sends the requests.
+    print_no : str
+        Bill print number, for example "S11".
+    session : int
+        Session year, for example 2025.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns: print_no, session, vote_type, vote_date, committee, vote,
+        member_id, full_name. ``member_id`` joins to ``get_members()``.
+    """
+    return bill_votes_to_df(_get_bill(client, print_no, session))
+
+
+def get_bill_sponsors(client, print_no, session):
+    """Get the sponsor and co-sponsors of one bill, one row per person.
+
+    Parameters
+    ----------
+    client : OpenLegClient
+        The client that sends the requests.
+    print_no : str
+        Bill print number, for example "S11".
+    session : int
+        Session year, for example 2025.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns: print_no, session, role, member_id, full_name.
+        ``member_id`` joins to ``get_members()``.
+    """
+    return bill_sponsors_to_df(_get_bill(client, print_no, session))
+
+
+def _get_bill(client, print_no, session):
+    """Fetch the full details of one bill (shared by the three functions above)."""
     parse_print_no(print_no)  # raises ValueError for a bad print number
     path = f"/bills/{check_session(session)}/{print_no.strip().upper()}"
-    bill = client._get(path)["result"]
-    return bill_actions_to_df([bill])
+    return client._get(path)["result"]

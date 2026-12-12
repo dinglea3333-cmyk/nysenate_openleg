@@ -186,6 +186,92 @@ def bill_actions_to_df(items):
     return df
 
 
+VOTE_COLUMNS = [
+    "print_no", "session", "vote_type", "vote_date", "committee",
+    "vote", "member_id", "full_name",
+]
+
+
+def bill_votes_to_df(bill):
+    """Convert the votes of one bill into a DataFrame, one row per member per vote.
+
+    Each vote groups its members in a dict keyed by vote code ("AYE",
+    "NAY", "EXC" for excused, ...), so we loop over the votes, then over
+    the codes, then over the members.
+
+    Parameters
+    ----------
+    bill : dict
+        One bill from the API (the "result" of a single-bill request).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns: print_no, session, vote_type ("committee" or "floor"),
+        vote_date, committee (None for floor votes), vote ("aye", "nay",
+        "ayewr" for aye with reservations, "exc" for excused, "abs" for
+        absent, ...), member_id, full_name. Empty if the bill has no votes.
+    """
+    rows = []
+    for vote in bill["votes"]["items"]:
+        committee = vote["committee"]["name"] if vote["committee"] else None
+        for code, block in vote["memberVotes"]["items"].items():
+            for member in block["items"]:
+                rows.append({
+                    "print_no": bill["basePrintNo"],
+                    "session": bill["session"],
+                    "vote_type": vote["voteType"].lower(),
+                    "vote_date": vote["voteDate"],
+                    "committee": committee,
+                    "vote": code.lower(),
+                    "member_id": member["memberId"],
+                    "full_name": member["fullName"],
+                })
+    df = pd.DataFrame(rows, columns=VOTE_COLUMNS)
+    df["vote_date"] = pd.to_datetime(df["vote_date"])
+    return df
+
+
+SPONSOR_COLUMNS = ["print_no", "session", "role", "member_id", "full_name"]
+
+
+def bill_sponsors_to_df(bill):
+    """Convert the sponsors of one bill into a DataFrame, one row per sponsor.
+
+    The sponsor comes first, then the co-sponsors and multi-sponsors of the
+    active version of the bill (amendments can add or drop co-sponsors).
+
+    Parameters
+    ----------
+    bill : dict
+        One bill from the API (the "result" of a single-bill request).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns: print_no, session, role ("sponsor", "cosponsor", or
+        "multisponsor"), member_id, full_name. Budget bills are introduced
+        by the budget committee, not by a member, so they can have no rows.
+    """
+    version = bill["amendments"]["items"][bill["activeVersion"]]
+    people = []
+    if bill["sponsor"] and bill["sponsor"].get("member"):
+        people.append(("sponsor", bill["sponsor"]["member"]))
+    people += [("cosponsor", m) for m in version["coSponsors"]["items"]]
+    people += [("multisponsor", m) for m in version["multiSponsors"]["items"]]
+    rows = [
+        {
+            "print_no": bill["basePrintNo"],
+            "session": bill["session"],
+            "role": role,
+            "member_id": m["memberId"],
+            "full_name": m["fullName"],
+        }
+        for role, m in people
+    ]
+    return pd.DataFrame(rows, columns=SPONSOR_COLUMNS)
+
+
 UPDATE_COLUMNS = {
     "id.basePrintNo": "print_no",
     "id.session": "session",

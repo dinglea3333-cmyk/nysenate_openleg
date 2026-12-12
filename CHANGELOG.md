@@ -2,6 +2,11 @@
 
 <!--next-version-placeholder-->
 
+## v0.2.2 (12/12/2026)
+
+- Add `get_bill_sponsors` (sponsor and co-sponsors) and `get_bill_votes`
+  (committee and floor roll calls, one row per senator per vote).
+
 ## v0.2.1 (12/12/2026)
 
 - Fix: functions no longer crash when the API returns no items (for example

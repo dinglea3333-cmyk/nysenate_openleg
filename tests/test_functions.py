@@ -152,3 +152,12 @@ def test_tidy_functions_accept_no_items(to_df):
     df = getattr(tidy, to_df)([])
     assert len(df) == 0
     assert len(df.columns) > 0
+
+
+@responses.activate
+def test_get_bill_votes_and_sponsors(client, load):
+    from nysenate_openleg.bills import get_bill_sponsors, get_bill_votes
+
+    responses.get(BASE_URL + "/bills/2025/S11", json=load("bill_S11_2025.json"))
+    assert set(get_bill_votes(client, "s11", 2025)["vote"]) == {"aye", "exc"}
+    assert len(get_bill_sponsors(client, "S11", 2025)) == 3

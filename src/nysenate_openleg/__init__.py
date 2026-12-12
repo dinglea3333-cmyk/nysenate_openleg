@@ -9,7 +9,13 @@ Example
 
 from importlib.metadata import version
 
-from .bills import get_bill_actions, get_bills, search_bills
+from .bills import (
+    get_bill_actions,
+    get_bill_sponsors,
+    get_bill_votes,
+    get_bills,
+    search_bills,
+)
 from .calendars import get_calendar_entries, get_calendars
 from .client import OpenLegClient
 from .committees import get_committee_members, get_committees
@@ -35,6 +41,8 @@ __all__ = [
     "get_bills",
     "search_bills",
     "get_bill_actions",
+    "get_bill_votes",
+    "get_bill_sponsors",
     "get_updates",
     "get_calendars",
     "get_calendar_entries",

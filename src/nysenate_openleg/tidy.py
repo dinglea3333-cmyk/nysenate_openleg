@@ -187,8 +187,8 @@ def bill_actions_to_df(items):
 
 
 VOTE_COLUMNS = [
-    "print_no", "session", "vote_type", "vote_date", "committee",
-    "vote", "member_id", "full_name",
+    "print_no", "session", "version", "vote_type", "vote_date",
+    "committee", "sequence_no", "vote", "member_id", "full_name",
 ]
 
 
@@ -207,8 +207,10 @@ def bill_votes_to_df(bill):
     Returns
     -------
     pandas.DataFrame
-        Columns: print_no, session, vote_type ("committee" or "floor"),
-        vote_date, committee (None for floor votes), vote ("aye", "nay",
+        Columns: print_no, session, version (the amendment voted on, ""
+        for the original), vote_type ("committee" or "floor"), vote_date,
+        committee (None for floor votes), sequence_no (1 for the first vote
+        of that type on that day, 2 for a second one, ...), vote ("aye", "nay",
         "ayewr" for aye with reservations, "exc" for excused, "abs" for
         absent, ...), member_id, full_name. Empty if the bill has no votes.
     """
@@ -220,9 +222,11 @@ def bill_votes_to_df(bill):
                 rows.append({
                     "print_no": bill["basePrintNo"],
                     "session": bill["session"],
+                    "version": vote["version"],
                     "vote_type": vote["voteType"].lower(),
                     "vote_date": vote["voteDate"],
                     "committee": committee,
+                    "sequence_no": vote["sequenceNo"],
                     "vote": code.lower(),
                     "member_id": member["memberId"],
                     "full_name": member["fullName"],

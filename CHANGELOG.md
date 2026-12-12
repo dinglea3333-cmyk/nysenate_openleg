@@ -2,6 +2,12 @@
 
 <!--next-version-placeholder-->
 
+## v0.2.3 (12/12/2026)
+
+- Error messages never show the API key, even if the server echoes the URL.
+- `get_bill_votes` keeps `version` and `sequence_no`, so two votes of the
+  same kind on the same day stay apart.
+
 ## v0.2.2 (12/12/2026)
 
 - Add `get_bill_sponsors` (sponsor and co-sponsors) and `get_bill_votes`

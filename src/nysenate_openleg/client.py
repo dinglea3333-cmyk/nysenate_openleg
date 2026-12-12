@@ -141,8 +141,11 @@ class OpenLegClient:
             # 5. Raise an error if the request failed
             if r.status_code != 200 or not data.get("success", False):
                 error_class = ERRORS.get(r.status_code, OpenLegError)
+                message = data.get("message") or f"Request failed ({path})"
+                # Never repeat the key, even if the server echoes the URL
+                message = message.replace(self.api_key, "***")
                 raise error_class(
-                    data.get("message") or f"Request failed ({path})",
+                    message,
                     status_code=r.status_code,
                     error_code=data.get("errorCode"),
                 )

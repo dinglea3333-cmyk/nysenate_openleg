@@ -130,3 +130,14 @@ def test_retry_after_as_a_date_falls_back_to_backoff(client, no_sleep):
     responses.get(BASE_URL + "/x", json={"success": True})
     client._get("/x")
     assert no_sleep == [1]
+
+
+@responses.activate
+def test_key_echoed_by_server_is_hidden(client):
+    # if the server ever puts the URL (with the key) in its message
+    responses.get(BASE_URL + "/x", status=400, json={
+        "success": False, "message": "Bad request: /x?key=test-key&limit=0"})
+    with pytest.raises(BadRequestError) as err:
+        client._get("/x")
+    assert "test-key" not in str(err.value)
+    assert "***" in str(err.value)

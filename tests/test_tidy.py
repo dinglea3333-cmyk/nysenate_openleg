@@ -171,3 +171,19 @@ def test_bill_sponsors_to_df_sponsor_first(load):
     df = bill_sponsors_to_df(load("bill_S11_2025.json")["result"])
     assert df["role"].tolist() == ["sponsor", "cosponsor", "cosponsor"]
     assert df["member_id"].is_unique
+
+
+def test_bill_votes_to_df_keeps_two_votes_on_same_day_apart(load):
+    import copy
+
+    from nysenate_openleg.tidy import bill_votes_to_df
+
+    bill = load("bill_S11_2025.json")["result"]
+    second = copy.deepcopy(bill["votes"]["items"][1])  # a floor vote
+    second["sequenceNo"] = 2
+    bill["votes"]["items"].append(second)
+    df = bill_votes_to_df(bill)
+    same_day = df[df["vote_date"] == second["voteDate"]]
+    assert set(same_day["sequence_no"]) == {1, 2}
+    keys = ["vote_date", "vote_type", "committee", "sequence_no", "member_id"]
+    assert not df.duplicated(subset=keys).any()  # every row is one member in one vote

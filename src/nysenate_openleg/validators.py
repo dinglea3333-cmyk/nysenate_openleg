@@ -10,6 +10,9 @@ import re
 # one prefix letter, 1 to 5 digits, an optional amendment letter
 BILL_PATTERN = re.compile(r"^([SAJKLRECB])(\d{1,5})([A-Z]?)$")
 
+# Law ID: three letters, for example EDN (Education Law)
+LAW_ID_PATTERN = re.compile(r"^[A-Z]{3}$")
+
 
 def check_session(session):
     """Check that a session year is valid and return it.
@@ -87,3 +90,55 @@ def parse_print_no(print_no):
         raise ValueError(f"Not a valid bill print number: {print_no!r}")
     prefix, number, amendment = m.groups()
     return {"prefix": prefix, "number": int(number), "amendment": amendment}
+
+
+def check_year(year):
+    """Check that a calendar year is valid and return it.
+
+    Unlike sessions, calendar years can be odd or even (2025 and 2026
+    both have Senate floor calendars).
+
+    Parameters
+    ----------
+    year : int
+        Calendar year.
+
+    Returns
+    -------
+    int
+        The same year.
+
+    Raises
+    ------
+    TypeError
+        If year is not an int.
+    ValueError
+        If year is before 2009.
+    """
+    if not isinstance(year, int):
+        raise TypeError(f"year must be an int, got {year!r}")
+    if year < 2009:
+        raise ValueError(f"No data before 2009, got {year}")
+    return year
+
+
+def check_law_id(law_id):
+    """Return a law ID in upper case, or raise ValueError.
+
+    Law IDs are three letters, for example "EDN" for the Education Law.
+    ``get_laws()`` lists all of them.
+
+    Parameters
+    ----------
+    law_id : str
+        Law ID, in any case.
+
+    Returns
+    -------
+    str
+        The law ID in upper case.
+    """
+    law_id = law_id.strip().upper()
+    if not LAW_ID_PATTERN.match(law_id):
+        raise ValueError(f"A law ID is three letters, like 'EDN', got {law_id!r}")
+    return law_id

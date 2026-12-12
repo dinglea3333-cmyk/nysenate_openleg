@@ -10,6 +10,7 @@ Example
 from importlib.metadata import version
 
 from .bills import get_bill_actions, get_bills, search_bills
+from .calendars import get_calendar_entries, get_calendars
 from .client import OpenLegClient
 from .committees import get_committee_members, get_committees
 from .exceptions import (
@@ -20,6 +21,7 @@ from .exceptions import (
     RateLimitError,
     ServerError,
 )
+from .laws import get_law_text, get_law_tree, get_laws
 from .members import get_members
 from .updates import get_updates
 
@@ -34,6 +36,11 @@ __all__ = [
     "search_bills",
     "get_bill_actions",
     "get_updates",
+    "get_calendars",
+    "get_calendar_entries",
+    "get_laws",
+    "get_law_tree",
+    "get_law_text",
     "OpenLegError",
     "AuthenticationError",
     "BadRequestError",

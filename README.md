@@ -4,8 +4,13 @@ A Python client for the New York State Senate
 [Open Legislation API](https://legislation.nysenate.gov/static/docs/html/index.html).
 It returns tidy pandas DataFrames instead of nested JSON.
 
+- Documentation: <https://nysenate-openleg.readthedocs.io>
+- Source code: <https://github.com/dinglea3333-cmyk/nysenate_openleg>
+- Package: <https://test.pypi.org/project/nysenate_openleg/>
+
 The API has bills and resolutions, their sponsors and action histories,
-members of the Senate and the Assembly, and Senate committees, from 2009 on.
+members of the Senate and the Assembly, Senate committees, Senate floor
+calendars (from 2009 on), and the text of New York State laws.
 Using it directly means writing request, pagination, and flattening code
 every time. This package does that for you:
 
@@ -94,9 +99,17 @@ See the vignette in the documentation for all functions.
 | `search_bills(client, term, session=None, max_results=100)` | bill | same as `get_bills` |
 | `get_bill_actions(client, print_no, session)` | action of a bill | `print_no` + `session` |
 | `get_updates(client, start, end)` | changed bill | `print_no` + `session` |
+| `get_calendars(client, year)` | Senate floor calendar | `calendar_no` |
+| `get_calendar_entries(client, year, calendar_no)` | bill on a floor calendar | `print_no` + `session`; `calendar_no` |
+| `get_laws(client)` | New York State law | `law_id` |
+| `get_law_tree(client, law_id)` | title, article, or section of a law | `location_id`; `parent` |
 
-All functions except `get_committee_members` and `get_bill_actions` take
-`raw=True` to return the original JSON items instead of a DataFrame.
+`get_law_text(client, law_id, location_id)` returns the text of one section
+as a string.
+
+The list functions (`get_members`, `get_committees`, `get_bills`,
+`search_bills`, `get_updates`, `get_calendars`, `get_laws`) take `raw=True`
+to return the original JSON items instead of a DataFrame.
 
 ### Errors
 
@@ -129,7 +142,7 @@ changed: `OpenLegClient(min_interval=0.5, max_retries=5)`.
 - Committee data is available for the Senate only.
 - `get_bills` for a whole session sends about 26 requests (over 25,000
   bills). Use `max_results` to try it out first.
-- Calendars, agendas, laws, and transcripts are not covered yet.
+- Committee agendas and transcripts are not covered yet.
 
 ## Development
 

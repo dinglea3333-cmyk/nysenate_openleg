@@ -214,3 +214,135 @@ def updates_to_df(items):
     df["source_time"] = pd.to_datetime(df["source_time"])
     df["processed_time"] = pd.to_datetime(df["processed_time"])
     return df
+
+
+CALENDAR_COLUMNS = {
+    "calendarNumber": "calendar_no",
+    "calDate": "date",
+    "floorCalendar.releaseDateTime": "released",
+    "floorCalendar.totalEntries": "n_entries",
+    "supplementalCalendars.size": "n_supplemental",
+    "activeLists.size": "n_active_lists",
+}
+
+
+def calendars_to_df(items):
+    """Convert a list of calendar items into a DataFrame, one row per calendar.
+
+    Parameters
+    ----------
+    items : list of dict
+        Calendar summary items from the API.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns: calendar_no, date, released, n_entries, n_supplemental,
+        n_active_lists.
+    """
+    df = pd.json_normalize(items)
+    df = df.reindex(columns=list(CALENDAR_COLUMNS)).rename(columns=CALENDAR_COLUMNS)
+    df["date"] = pd.to_datetime(df["date"])
+    df["released"] = pd.to_datetime(df["released"])
+    return df
+
+
+def calendar_entries_to_df(calendar):
+    """Convert one floor calendar into a DataFrame, one row per bill on it.
+
+    The bills are grouped in a dict keyed by section name (for example
+    "THIRD_READING"), so ``record_path`` cannot be used: we loop over the
+    sections and keep each section name. Each entry has the same fields as
+    a bill, so ``bills_to_df`` does the flattening.
+
+    Parameters
+    ----------
+    calendar : dict
+        One calendar from the API (the "result" of a single-calendar request).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns: calendar_no, section, bill_cal_no, then the columns of
+        ``bills_to_df``. Joins to ``get_bills()`` on print_no and session.
+    """
+    sections = calendar["floorCalendar"]["entriesBySection"]["items"]
+    entries, section_names = [], []
+    for section, block in sections.items():
+        for entry in block["items"]:
+            entries.append(entry)
+            section_names.append(section)
+    df = bills_to_df(entries)
+    df.insert(0, "calendar_no", calendar["calendarNumber"])
+    df.insert(1, "section", section_names)
+    df.insert(2, "bill_cal_no", [e.get("billCalNo") for e in entries])
+    return df
+
+
+LAW_COLUMNS = {
+    "lawId": "law_id",
+    "name": "name",
+    "lawType": "law_type",
+    "chapter": "chapter",
+}
+
+
+def laws_to_df(items):
+    """Convert a list of law items into a DataFrame, one row per law.
+
+    Parameters
+    ----------
+    items : list of dict
+        Law items from the API.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns: law_id, name, law_type, chapter.
+    """
+    df = pd.json_normalize(items)
+    df = df.reindex(columns=list(LAW_COLUMNS)).rename(columns=LAW_COLUMNS)
+    df["law_type"] = df["law_type"].str.lower()
+    return df
+
+
+def law_tree_to_df(root):
+    """Convert a law tree into a DataFrame, one row per node.
+
+    A law is a tree (law -> titles -> articles -> sections) whose depth
+    differs from law to law, so a recursive function walks it: it records
+    the node, then calls itself on each child. Sections have no children,
+    which ends the recursion.
+
+    Parameters
+    ----------
+    root : dict
+        The "documents" part of a law tree from the API.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns: law_id, location_id, parent, depth, doc_type, title,
+        active_date, repealed. ``parent`` is the location_id of the parent
+        node (None for the root).
+    """
+    rows = []
+
+    def walk(node, depth, parent):
+        rows.append({
+            "law_id": node["lawId"],
+            "location_id": node["locationId"],
+            "parent": parent,
+            "depth": depth,
+            "doc_type": node["docType"].lower(),
+            "title": node["title"],
+            "active_date": node["activeDate"],
+            "repealed": node["repealed"],
+        })
+        for child in node["documents"]["items"]:
+            walk(child, depth + 1, node["locationId"])
+
+    walk(root, 0, None)
+    df = pd.DataFrame(rows)
+    df["active_date"] = pd.to_datetime(df["active_date"])
+    return df

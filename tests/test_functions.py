@@ -83,3 +83,47 @@ def test_get_updates_builds_date_path(client, load):
 def test_get_updates_rejects_reversed_dates(client):
     with pytest.raises(ValueError, match="before"):
         get_updates(client, "2025-12-02", "2025-12-01")
+
+
+@responses.activate
+def test_get_calendars(client, load):
+    from nysenate_openleg.calendars import get_calendars
+
+    responses.get(BASE_URL + "/calendars/2025", json=load("calendars_2025.json"))
+    assert len(get_calendars(client, 2025)) == 2
+
+
+@responses.activate
+def test_get_calendar_entries(client, load):
+    from nysenate_openleg.calendars import get_calendar_entries
+
+    responses.get(BASE_URL + "/calendars/2025/1", json=load("calendar_2025_1.json"))
+    df = get_calendar_entries(client, 2025, 1)
+    assert (df["calendar_no"] == 1).all()
+    assert df["bill_cal_no"].notna().all()
+
+
+@responses.activate
+def test_get_laws(client, load):
+    from nysenate_openleg.laws import get_laws
+
+    responses.get(BASE_URL + "/laws", json=load("laws.json"))
+    assert len(get_laws(client)) == 3
+
+
+@responses.activate
+def test_get_law_tree_uppercases_id(client, load):
+    from nysenate_openleg.laws import get_law_tree
+
+    responses.get(BASE_URL + "/laws/CMS", json=load("law_tree_CMS.json"))
+    assert len(get_law_tree(client, "cms")) > 1
+
+
+@responses.activate
+def test_get_law_text_has_real_line_breaks(client, load):
+    from nysenate_openleg.laws import get_law_text
+
+    responses.get(BASE_URL + "/laws/EDN/1/", json=load("law_EDN_1.json"))
+    text = get_law_text(client, "EDN", "1")
+    assert "\n" in text
+    assert "\\n" not in text

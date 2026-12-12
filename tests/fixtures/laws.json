@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "message": "Listing of consolidated and unconsolidated NYS Laws",
+  "responseType": "law-info list",
+  "total": 3,
+  "offsetStart": 1,
+  "offsetEnd": 3,
+  "limit": 1000,
+  "result": {
+    "items": [
+      {
+        "lawId": "ABC",
+        "name": "Alcoholic Beverage Control",
+        "lawType": "CONSOLIDATED",
+        "chapter": "3-B"
+      },
+      {
+        "lawId": "ABP",
+        "name": "Abandoned Property",
+        "lawType": "CONSOLIDATED",
+        "chapter": "1"
+      },
+      {
+        "lawId": "ACA",
+        "name": "Arts and Cultural Affairs",
+        "lawType": "CONSOLIDATED",
+        "chapter": "11-C"
+      }
+    ],
+    "size": 3
+  }
+}

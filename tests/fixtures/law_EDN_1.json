@@ -1,0 +1,125 @@
+{
+  "success": true,
+  "message": "Law document for location 1 in EDN law.",
+  "responseType": "law-doc-info-detail",
+  "result": {
+    "lawId": "EDN",
+    "lawName": "Education",
+    "locationId": "1",
+    "title": "Short title",
+    "docType": "SECTION",
+    "publishedDates": [
+      "2014-09-22"
+    ],
+    "docLevelId": "1",
+    "activeDate": "2014-09-22",
+    "text": "  Section 1. Short title. This chapter shall be known as the \"Education\\nLaw\".\\n",
+    "parentLocationIds": [
+      "-CH16",
+      "T1",
+      "A1"
+    ],
+    "parents": [
+      {
+        "lawId": "EDN",
+        "lawName": "Education",
+        "locationId": "-CH16",
+        "title": "Education",
+        "docType": "CHAPTER",
+        "publishedDates": [
+          "2014-09-22",
+          "2015-04-24",
+          "2015-05-01",
+          "2015-07-10",
+          "2015-07-17",
+          "2016-04-08",
+          "2016-08-19",
+          "2016-12-02",
+          "2017-01-13",
+          "2017-04-21",
+          "2017-08-18",
+          "2018-04-20",
+          "2018-04-27",
+          "2018-11-09",
+          "2019-01-04",
+          "2019-04-19",
+          "2019-07-19",
+          "2019-11-01",
+          "2020-12-28",
+          "2021-01-29",
+          "2021-10-29",
+          "2021-11-12",
+          "2021-12-17",
+          "2022-01-07",
+          "2022-03-25",
+          "2022-04-15",
+          "2022-05-06",
+          "2022-06-17",
+          "2022-08-19",
+          "2022-11-04",
+          "2022-12-23",
+          "2023-01-06",
+          "2023-05-05",
+          "2023-05-12",
+          "2023-06-16",
+          "2023-09-08",
+          "2023-09-15",
+          "2024-03-08",
+          "2024-05-03",
+          "2024-05-31",
+          "2025-07-04",
+          "2025-10-24",
+          "2025-12-12",
+          "2026-11-27"
+        ],
+        "docLevelId": "16",
+        "activeDate": "2026-11-27"
+      },
+      {
+        "lawId": "EDN",
+        "lawName": "Education",
+        "locationId": "T1",
+        "title": "General Provisions Article 1 Short Title and Definitions (\u00a7\u00a7",
+        "docType": "TITLE",
+        "publishedDates": [
+          "2014-09-22",
+          "2015-04-24",
+          "2016-04-08",
+          "2017-08-18",
+          "2019-04-19",
+          "2025-05-16"
+        ],
+        "docLevelId": "1",
+        "activeDate": "2025-05-16"
+      },
+      {
+        "lawId": "EDN",
+        "lawName": "Education",
+        "locationId": "A1",
+        "title": "Short Title and Definitions",
+        "docType": "ARTICLE",
+        "publishedDates": [
+          "2014-09-22",
+          "2020-12-28",
+          "2021-01-29"
+        ],
+        "docLevelId": "1",
+        "activeDate": "2021-01-29"
+      }
+    ],
+    "prevSibling": null,
+    "nextSibling": {
+      "lawId": "EDN",
+      "lawName": "Education",
+      "locationId": "2",
+      "title": "Definitions",
+      "docType": "SECTION",
+      "publishedDates": [
+        "2014-09-22",
+        "2019-05-03"
+      ],
+      "docLevelId": "2",
+      "activeDate": "2019-05-03"
+    }
+  }
+}

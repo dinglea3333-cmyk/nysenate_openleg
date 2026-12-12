@@ -52,3 +52,24 @@ def test_parse_print_no(given, expected):
 def test_parse_print_no_rejects_bad_input(bad):
     with pytest.raises(ValueError):
         parse_print_no(bad)
+
+
+def test_check_year_accepts_even_years():
+    from nysenate_openleg.validators import check_year
+
+    assert check_year(2026) == 2026
+
+
+def test_check_year_rejects_old_years():
+    from nysenate_openleg.validators import check_year
+
+    with pytest.raises(ValueError):
+        check_year(2000)
+
+
+def test_check_law_id():
+    from nysenate_openleg.validators import check_law_id
+
+    assert check_law_id(" edn ") == "EDN"
+    with pytest.raises(ValueError):
+        check_law_id("EDUCATION")

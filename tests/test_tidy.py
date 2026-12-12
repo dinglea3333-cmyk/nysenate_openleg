@@ -86,3 +86,58 @@ def test_updates_to_df(load):
     assert len(df) == 3
     assert list(df.columns) == list(UPDATE_COLUMNS.values())
     assert pd.api.types.is_datetime64_any_dtype(df["source_time"])
+
+
+def test_calendars_to_df(load):
+    from nysenate_openleg.tidy import CALENDAR_COLUMNS, calendars_to_df
+
+    items = load("calendars_2025.json")["result"]["items"]
+    df = calendars_to_df(items)
+    assert len(df) == 2
+    assert list(df.columns) == list(CALENDAR_COLUMNS.values())
+    assert pd.api.types.is_datetime64_any_dtype(df["date"])
+
+
+def test_calendar_entries_to_df_keeps_section_and_bill_columns(load):
+    from nysenate_openleg.tidy import calendar_entries_to_df
+
+    calendar = load("calendar_2025_1.json")["result"]
+    df = calendar_entries_to_df(calendar)
+    sections = calendar["floorCalendar"]["entriesBySection"]["items"]
+    assert len(df) == sum(len(b["items"]) for b in sections.values())
+    assert set(df["section"]) == set(sections)
+    assert list(df.columns[:3]) == ["calendar_no", "section", "bill_cal_no"]
+    assert list(df.columns[3:]) == list(BILL_COLUMNS.values())
+
+
+def test_laws_to_df(load):
+    from nysenate_openleg.tidy import LAW_COLUMNS, laws_to_df
+
+    df = laws_to_df(load("laws.json")["result"]["items"])
+    assert len(df) == 3
+    assert list(df.columns) == list(LAW_COLUMNS.values())
+
+
+def count_nodes(node):
+    """Count the nodes of a law tree, to check the recursive flattening."""
+    return 1 + sum(count_nodes(child) for child in node["documents"]["items"])
+
+
+def test_law_tree_to_df_has_every_node_once(load):
+    from nysenate_openleg.tidy import law_tree_to_df
+
+    root = load("law_tree_CMS.json")["result"]["documents"]
+    df = law_tree_to_df(root)
+    assert len(df) == count_nodes(root)
+    assert df["parent"].isna().sum() == 1           # only the root has no parent
+    assert df.loc[df["parent"].isna(), "depth"].item() == 0
+    assert df["parent"].dropna().isin(df["location_id"]).all()
+
+
+def test_law_tree_children_are_one_level_deeper(load):
+    from nysenate_openleg.tidy import law_tree_to_df
+
+    df = law_tree_to_df(load("law_tree_CMS.json")["result"]["documents"])
+    depth_of = dict(zip(df["location_id"], df["depth"]))
+    children = df.dropna(subset=["parent"])
+    assert (children["depth"] == children["parent"].map(depth_of) + 1).all()

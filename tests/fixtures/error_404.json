@@ -1,0 +1,14 @@
+{
+  "success": false,
+  "message": "The requested bill was not found",
+  "responseType": "error",
+  "errorCode": 11,
+  "errorData": {
+    "basePrintNo": "S99999",
+    "session": 2025,
+    "basePrintNoStr": "S99999-2025",
+    "printNo": "S99999",
+    "version": ""
+  },
+  "errorDataType": "bill-id"
+}

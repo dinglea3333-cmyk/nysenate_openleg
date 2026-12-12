@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "message": "",
+  "responseType": "update-token list",
+  "total": 3,
+  "offsetStart": 1,
+  "offsetEnd": 3,
+  "limit": 3,
+  "result": {
+    "items": [
+      {
+        "id": {
+          "basePrintNo": "A8332",
+          "session": 2025,
+          "basePrintNoStr": "A8332-2025"
+        },
+        "contentType": "BILL",
+        "sourceId": "2025-12-01-08.49.12.904705_LDSPON_A08332.XML-1-LDSPON",
+        "sourceDateTime": "2025-12-01T08:49:12.904705",
+        "processedDateTime": "2025-12-01T08:56:01.630985"
+      },
+      {
+        "id": {
+          "basePrintNo": "A1220",
+          "session": 2025,
+          "basePrintNoStr": "A1220-2025"
+        },
+        "contentType": "BILL",
+        "sourceId": "2025-12-01-08.51.13.483171_LDSPON_A01220.XML-1-LDSPON",
+        "sourceDateTime": "2025-12-01T08:51:13.483171",
+        "processedDateTime": "2025-12-01T08:56:01.763234"
+      },
+      {
+        "id": {
+          "basePrintNo": "A9205",
+          "session": 2025,
+          "basePrintNoStr": "A9205-2025"
+        },
+        "contentType": "BILL",
+        "sourceId": "2025-12-01-08.51.42.079030_LDSPON_A09205.XML-1-LDSPON",
+        "sourceDateTime": "2025-12-01T08:51:42.07903",
+        "processedDateTime": "2025-12-01T08:56:01.800173"
+      }
+    ],
+    "size": 3
+  },
+  "fromDateTime": "2025-12-01T00:00:00",
+  "toDateTime": "2025-12-01T23:59:59.999999"
+}

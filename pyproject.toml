@@ -1,0 +1,39 @@
+[project]
+name = "nysenate_openleg"
+version = "0.1.0"
+description = "A Python client for the New York State Senate Open Legislation API that returns tidy pandas DataFrames."
+readme = "README.md"
+authors = [{ name = "Yulei Ding" }]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=3.1.2",
+    "requests>=2.34.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "pytest-cov>=7.1",
+    "responses>=0.26.3",
+]
+docs = [
+    "myst-nb>=1.4",
+    "sphinx>=9.0",
+    "sphinx-autoapi>=3.8",
+    "sphinx-rtd-theme>=3.1",
+]
+
+[tool.uv]
+default-groups = ["dev", "docs"]
+
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14"]
+build-backend = "uv_build"

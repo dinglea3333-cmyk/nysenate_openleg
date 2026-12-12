@@ -1,0 +1,242 @@
+{
+  "success": true,
+  "message": "",
+  "responseType": "search-results list",
+  "total": 2,
+  "offsetStart": 1,
+  "offsetEnd": 2,
+  "limit": 2,
+  "result": {
+    "items": [
+      {
+        "result": {
+          "basePrintNo": "A10791",
+          "session": 2025,
+          "basePrintNoStr": "A10791-2025",
+          "printNo": "A10791",
+          "billType": {
+            "chamber": "ASSEMBLY",
+            "desc": "Assembly",
+            "resolution": false
+          },
+          "title": "Establishes a loan forgiveness program for licensed mental health professionals in jails and prisons",
+          "activeVersion": "",
+          "year": 2026,
+          "publishedDateTime": "2026-04-01T15:55:32.778178",
+          "substitutedBy": null,
+          "sponsor": {
+            "member": {
+              "memberId": 1511,
+              "chamber": "ASSEMBLY",
+              "incumbent": true,
+              "fullName": "Jake Ryan Blumencranz",
+              "shortName": "BLUMENCRANZ",
+              "imgName": "no_image.jpg",
+              "sessionMemberId": 2395,
+              "sessionYear": 2025,
+              "districtCode": 15,
+              "alternate": false
+            },
+            "budget": false,
+            "rules": false,
+            "redistricting": false
+          },
+          "reprintOf": null,
+          "summary": "Establishes a loan forgiveness program for licensed mental health professionals in jails and prisons for the purpose of increasing the number of mental health professionals rendering mental health services in correctional institutions; provides for eligibility and priority; provides for awards in the amount of $2,000; makes related provisions.",
+          "signed": false,
+          "adopted": false,
+          "vetoed": false,
+          "status": {
+            "statusType": "IN_ASSEMBLY_COMM",
+            "statusDesc": "In Assembly Committee",
+            "actionDate": "2026-04-01",
+            "committeeName": "Higher Education",
+            "billCalNo": null
+          },
+          "milestones": {
+            "items": [
+              {
+                "statusType": "IN_ASSEMBLY_COMM",
+                "statusDesc": "In Assembly Committee",
+                "actionDate": "2026-04-01",
+                "committeeName": "Higher Education",
+                "billCalNo": null
+              }
+            ],
+            "size": 1
+          },
+          "actions": {
+            "items": [
+              {
+                "billId": {
+                  "basePrintNo": "A10791",
+                  "session": 2025,
+                  "basePrintNoStr": "A10791-2025",
+                  "printNo": "A10791",
+                  "version": ""
+                },
+                "date": "2026-04-01",
+                "chamber": "ASSEMBLY",
+                "sequenceNo": 1,
+                "text": "REFERRED TO HIGHER EDUCATION"
+              }
+            ],
+            "size": 1
+          },
+          "publishStatusMap": {
+            "items": {
+              "": {
+                "version": "",
+                "published": true,
+                "effectDateTime": "2026-04-01T16:18:57.563553"
+              }
+            },
+            "size": 1
+          },
+          "programInfo": null
+        },
+        "rank": 1.0,
+        "highlights": {}
+      },
+      {
+        "result": {
+          "basePrintNo": "A1080",
+          "session": 2025,
+          "basePrintNoStr": "A1080-2025",
+          "printNo": "A1080A",
+          "billType": {
+            "chamber": "ASSEMBLY",
+            "desc": "Assembly",
+            "resolution": false
+          },
+          "title": "Establishes a mandatory statewide, classroom-based water safety education program",
+          "activeVersion": "A",
+          "year": 2026,
+          "publishedDateTime": "2025-01-08T10:45:11.643618",
+          "substitutedBy": null,
+          "sponsor": {
+            "member": {
+              "memberId": 1131,
+              "chamber": "ASSEMBLY",
+              "incumbent": true,
+              "fullName": "Stacey Pheffer Amato",
+              "shortName": "PHEFFER AMATO",
+              "imgName": "no_image.jpg",
+              "sessionMemberId": 2403,
+              "sessionYear": 2025,
+              "districtCode": 23,
+              "alternate": false
+            },
+            "budget": false,
+            "rules": false,
+            "redistricting": false
+          },
+          "reprintOf": null,
+          "summary": "Establishes a mandatory statewide, classroom-based water safety education program; provides that the commissioner of education shall work with New York State Association for Health, Physical Education, Recreation and Dance certified educators to develop and promulgate a statewide, age-appropriate, classroom-based water safety education guidance document; provides that within twenty-four months of the effective date of the bill, the department of education shall initiate statewide implementation of water safety education; provides that instruction shall be classroom-based and waterless and shall not require student access to aquatic facilities, swimming instruction, or in-water assessment.",
+          "signed": false,
+          "adopted": false,
+          "vetoed": false,
+          "status": {
+            "statusType": "IN_ASSEMBLY_COMM",
+            "statusDesc": "In Assembly Committee",
+            "actionDate": "2026-02-26",
+            "committeeName": "Education",
+            "billCalNo": null
+          },
+          "milestones": {
+            "items": [
+              {
+                "statusType": "IN_ASSEMBLY_COMM",
+                "statusDesc": "In Assembly Committee",
+                "actionDate": "2026-02-26",
+                "committeeName": "Education",
+                "billCalNo": null
+              }
+            ],
+            "size": 1
+          },
+          "actions": {
+            "items": [
+              {
+                "billId": {
+                  "basePrintNo": "A1080",
+                  "session": 2025,
+                  "basePrintNoStr": "A1080-2025",
+                  "printNo": "A1080",
+                  "version": ""
+                },
+                "date": "2025-01-08",
+                "chamber": "ASSEMBLY",
+                "sequenceNo": 1,
+                "text": "REFERRED TO EDUCATION"
+              },
+              {
+                "billId": {
+                  "basePrintNo": "A1080",
+                  "session": 2025,
+                  "basePrintNoStr": "A1080-2025",
+                  "printNo": "A1080",
+                  "version": ""
+                },
+                "date": "2026-01-07",
+                "chamber": "ASSEMBLY",
+                "sequenceNo": 2,
+                "text": "REFERRED TO EDUCATION"
+              },
+              {
+                "billId": {
+                  "basePrintNo": "A1080",
+                  "session": 2025,
+                  "basePrintNoStr": "A1080-2025",
+                  "printNo": "A1080",
+                  "version": ""
+                },
+                "date": "2026-02-26",
+                "chamber": "ASSEMBLY",
+                "sequenceNo": 3,
+                "text": "AMEND (T) AND RECOMMIT TO EDUCATION"
+              },
+              {
+                "billId": {
+                  "basePrintNo": "A1080",
+                  "session": 2025,
+                  "basePrintNoStr": "A1080-2025",
+                  "printNo": "A1080A",
+                  "version": "A"
+                },
+                "date": "2026-02-26",
+                "chamber": "ASSEMBLY",
+                "sequenceNo": 4,
+                "text": "PRINT NUMBER 1080A"
+              }
+            ],
+            "size": 4
+          },
+          "publishStatusMap": {
+            "items": {
+              "": {
+                "version": "",
+                "published": true,
+                "effectDateTime": "2025-01-08T11:46:04.583887"
+              },
+              "A": {
+                "version": "A",
+                "published": true,
+                "effectDateTime": "2026-02-26T00:00"
+              }
+            },
+            "size": 2
+          },
+          "programInfo": null
+        },
+        "rank": 1.0,
+        "highlights": {
+          "title": [
+            "Establishes a mandatory statewide, classroom-based water safety <em>education</em> program"
+          ]
+        }
+      }
+    ],
+    "size": 2
+  }
+}

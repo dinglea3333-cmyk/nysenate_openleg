@@ -1,0 +1,280 @@
+{
+  "success": true,
+  "message": "",
+  "responseType": "member-sessions list",
+  "total": 3,
+  "offsetStart": 1,
+  "offsetEnd": 3,
+  "limit": 3,
+  "result": {
+    "items": [
+      {
+        "memberId": 384,
+        "chamber": "SENATE",
+        "incumbent": true,
+        "fullName": "Joseph P. Addabbo Jr.",
+        "shortName": "ADDABBO",
+        "imgName": "384_joseph_p._addabbo_jr.jpg",
+        "sessionMemberId": 2332,
+        "sessionYear": 2025,
+        "districtCode": 15,
+        "alternate": false,
+        "service": {
+          "sessionYearsServed": [
+            2009,
+            2011,
+            2013,
+            2015,
+            2017,
+            2019,
+            2021,
+            2023,
+            2025
+          ]
+        },
+        "sessionShortNameMap": {
+          "2017": [
+            {
+              "sessionMemberId": 919,
+              "shortName": "ADDABBO",
+              "sessionYear": 2017,
+              "districtCode": 15,
+              "alternate": false,
+              "memberId": 384
+            }
+          ],
+          "2019": [
+            {
+              "sessionMemberId": 1193,
+              "shortName": "ADDABBO",
+              "sessionYear": 2019,
+              "districtCode": 15,
+              "alternate": false,
+              "memberId": 384
+            }
+          ],
+          "2021": [
+            {
+              "sessionMemberId": 1795,
+              "shortName": "ADDABBO",
+              "sessionYear": 2021,
+              "districtCode": 15,
+              "alternate": false,
+              "memberId": 384
+            }
+          ],
+          "2023": [
+            {
+              "sessionMemberId": 2004,
+              "shortName": "ADDABBO",
+              "sessionYear": 2023,
+              "districtCode": 15,
+              "alternate": false,
+              "memberId": 384
+            }
+          ],
+          "2009": [
+            {
+              "sessionMemberId": 16,
+              "shortName": "ADDABBO",
+              "sessionYear": 2009,
+              "districtCode": 15,
+              "alternate": false,
+              "memberId": 384
+            }
+          ],
+          "2025": [
+            {
+              "sessionMemberId": 2332,
+              "shortName": "ADDABBO",
+              "sessionYear": 2025,
+              "districtCode": 15,
+              "alternate": false,
+              "memberId": 384
+            }
+          ],
+          "2011": [
+            {
+              "sessionMemberId": 78,
+              "shortName": "ADDABBO",
+              "sessionYear": 2011,
+              "districtCode": 15,
+              "alternate": false,
+              "memberId": 384
+            }
+          ],
+          "2013": [
+            {
+              "sessionMemberId": 139,
+              "shortName": "ADDABBO",
+              "sessionYear": 2013,
+              "districtCode": 15,
+              "alternate": false,
+              "memberId": 384
+            }
+          ],
+          "2015": [
+            {
+              "sessionMemberId": 726,
+              "shortName": "ADDABBO",
+              "sessionYear": 2015,
+              "districtCode": 15,
+              "alternate": false,
+              "memberId": 384
+            }
+          ]
+        },
+        "person": {
+          "personId": 203,
+          "fullName": "Joseph P. Addabbo Jr.",
+          "firstName": "Joseph",
+          "middleName": "P.",
+          "lastName": "Addabbo",
+          "email": "addabbo@senate.state.ny.us",
+          "prefix": "Senator",
+          "suffix": "Jr.",
+          "verified": true,
+          "imgName": "384_joseph_p._addabbo_jr.jpg"
+        }
+      },
+      {
+        "memberId": 1522,
+        "chamber": "SENATE",
+        "incumbent": true,
+        "fullName": "Jake Ashby",
+        "shortName": "ASHBY",
+        "imgName": "971_Jake_Ashby.jpg",
+        "sessionMemberId": 2360,
+        "sessionYear": 2025,
+        "districtCode": 43,
+        "alternate": false,
+        "service": {
+          "sessionYearsServed": [
+            2023,
+            2025
+          ]
+        },
+        "sessionShortNameMap": {
+          "2023": [
+            {
+              "sessionMemberId": 1885,
+              "shortName": "ASHBY",
+              "sessionYear": 2023,
+              "districtCode": 43,
+              "alternate": false,
+              "memberId": 1522
+            }
+          ],
+          "2025": [
+            {
+              "sessionMemberId": 2360,
+              "shortName": "ASHBY",
+              "sessionYear": 2025,
+              "districtCode": 43,
+              "alternate": false,
+              "memberId": 1522
+            }
+          ]
+        },
+        "person": {
+          "personId": 971,
+          "fullName": "Jake Ashby",
+          "firstName": "Jake",
+          "middleName": "",
+          "lastName": "Ashby",
+          "email": "",
+          "prefix": "Senator",
+          "suffix": "",
+          "verified": true,
+          "imgName": "971_Jake_Ashby.jpg"
+        }
+      },
+      {
+        "memberId": 1102,
+        "chamber": "SENATE",
+        "incumbent": true,
+        "fullName": "Jamaal Bailey",
+        "shortName": "BAILEY",
+        "imgName": "924_Jamaal_Bailey.jpg",
+        "sessionMemberId": 2353,
+        "sessionYear": 2025,
+        "districtCode": 36,
+        "alternate": false,
+        "service": {
+          "sessionYearsServed": [
+            2017,
+            2019,
+            2021,
+            2023,
+            2025
+          ]
+        },
+        "sessionShortNameMap": {
+          "2017": [
+            {
+              "sessionMemberId": 1098,
+              "shortName": "BAILEY",
+              "sessionYear": 2017,
+              "districtCode": 36,
+              "alternate": false,
+              "memberId": 1102
+            }
+          ],
+          "2019": [
+            {
+              "sessionMemberId": 1199,
+              "shortName": "BAILEY",
+              "sessionYear": 2019,
+              "districtCode": 36,
+              "alternate": false,
+              "memberId": 1102
+            }
+          ],
+          "2021": [
+            {
+              "sessionMemberId": 1797,
+              "shortName": "BAILEY",
+              "sessionYear": 2021,
+              "districtCode": 36,
+              "alternate": false,
+              "memberId": 1102
+            }
+          ],
+          "2023": [
+            {
+              "sessionMemberId": 2005,
+              "shortName": "BAILEY",
+              "sessionYear": 2023,
+              "districtCode": 36,
+              "alternate": false,
+              "memberId": 1102
+            }
+          ],
+          "2025": [
+            {
+              "sessionMemberId": 2353,
+              "shortName": "BAILEY",
+              "sessionYear": 2025,
+              "districtCode": 36,
+              "alternate": false,
+              "memberId": 1102
+            }
+          ]
+        },
+        "person": {
+          "personId": 924,
+          "fullName": "Jamaal Bailey",
+          "firstName": "Jamaal",
+          "middleName": "",
+          "lastName": "Bailey",
+          "email": "bailey@nysenate.gov",
+          "prefix": "Senator",
+          "suffix": "",
+          "verified": true,
+          "imgName": "924_Jamaal_Bailey.jpg"
+        }
+      }
+    ],
+    "size": 3
+  }
+}

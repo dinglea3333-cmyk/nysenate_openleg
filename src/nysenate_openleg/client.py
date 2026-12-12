@@ -1,8 +1,10 @@
 """Client for the New York State Senate Open Legislation API."""
 
+import logging
 import os
 import time
 from importlib.metadata import version
+from urllib.parse import quote, quote_plus
 
 import requests
 
@@ -24,6 +26,38 @@ ERRORS = {
     403: AuthenticationError,
     404: NotFoundError,
 }
+
+
+def hide_key(text, key):
+    """Replace the API key in a piece of text with ``***``.
+
+    The key can show up as it is, or URL-encoded (for example "+" becomes
+    "%2B") if the text contains a request URL.
+    """
+    for form in {key, quote(key, safe=""), quote_plus(key)}:
+        text = text.replace(form, "***")
+    return text
+
+
+class _HideKeyFilter(logging.Filter):
+    """Logging filter that removes API keys from log messages.
+
+    urllib3 (used by requests) logs every request URL at DEBUG level, and
+    the URL contains the key. This filter rewrites those messages.
+    """
+
+    keys = set()
+
+    def filter(self, record):
+        message = record.getMessage()
+        for key in self.keys:
+            message = hide_key(message, key)
+        record.msg, record.args = message, None
+        return True
+
+
+_HIDE_KEY_FILTER = _HideKeyFilter()
+logging.getLogger("urllib3.connectionpool").addFilter(_HIDE_KEY_FILTER)
 
 
 def retry_after(response):
@@ -73,6 +107,7 @@ class OpenLegClient:
                 "No API key found. Set the NYSENATE_API_KEY environment variable "
                 "or pass api_key=. Get a free key at https://legislation.nysenate.gov"
             )
+        _HIDE_KEY_FILTER.keys.add(self.api_key)  # keep the key out of logs
         self.session = requests.Session()
         self.session.headers["User-Agent"] = f"nysenate_openleg/{version('nysenate_openleg')}"
         self.timeout = timeout
@@ -113,6 +148,12 @@ class OpenLegClient:
                 raise OpenLegError(
                     f"Could not connect to the API ({path})"
                 ) from None
+            except requests.exceptions.RequestException as e:
+                # Other request errors (redirect loops, broken responses)
+                # carry the URL with the key, so only keep their type
+                raise OpenLegError(
+                    f"Request failed ({path}): {type(e).__name__}"
+                ) from None
             self._last_request_time = time.monotonic()
 
             # 3. Retry on 429 and 5xx: wait 1, 2, 4, ... seconds, then try again
@@ -133,17 +174,23 @@ class OpenLegClient:
             try:
                 data = r.json()
             except ValueError:
-                raise OpenLegError(
-                    f"The API did not return JSON ({path})",
+                error_class = ERRORS.get(r.status_code, OpenLegError)
+                raise error_class(
+                    f"The API did not return JSON ({path}, status {r.status_code})",
                     status_code=r.status_code,
                 ) from None
+            if not isinstance(data, dict):
+                raise OpenLegError(
+                    f"Unexpected response from the API ({path})",
+                    status_code=r.status_code,
+                )
 
             # 5. Raise an error if the request failed
             if r.status_code != 200 or not data.get("success", False):
                 error_class = ERRORS.get(r.status_code, OpenLegError)
                 message = data.get("message") or f"Request failed ({path})"
                 # Never repeat the key, even if the server echoes the URL
-                message = message.replace(self.api_key, "***")
+                message = hide_key(str(message), self.api_key)
                 raise error_class(
                     message,
                     status_code=r.status_code,

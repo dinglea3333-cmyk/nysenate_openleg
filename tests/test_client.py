@@ -141,3 +141,48 @@ def test_key_echoed_by_server_is_hidden(client):
         client._get("/x")
     assert "test-key" not in str(err.value)
     assert "***" in str(err.value)
+
+
+def test_hide_key_also_hides_url_encoded_key():
+    from nysenate_openleg.client import hide_key
+
+    key = "ab+c/d="
+    text = "GET /x?key=ab%2Bc%2Fd%3D and ab+c/d= and ab%2Bc%2Fd%3D"
+    assert hide_key(text, key) == "GET /x?key=*** and *** and ***"
+
+
+@responses.activate
+def test_debug_log_of_request_url_hides_key(client, caplog):
+    import logging
+
+    responses.get(BASE_URL + "/x", json={"success": True})
+    with caplog.at_level(logging.DEBUG, logger="urllib3.connectionpool"):
+        logging.getLogger("urllib3.connectionpool").debug(
+            "GET %s", BASE_URL + "/x?key=test-key")
+        client._get("/x")
+    assert "test-key" not in caplog.text
+    assert "***" in caplog.text
+
+
+@responses.activate
+def test_other_request_errors_do_not_show_key(client):
+    responses.get(BASE_URL + "/x",
+                  body=requests.exceptions.TooManyRedirects("url?key=test-key"))
+    with pytest.raises(OpenLegError) as err:
+        client._get("/x")
+    assert "test-key" not in str(err.value)
+    assert "TooManyRedirects" in str(err.value)
+
+
+@responses.activate
+def test_non_json_error_page_keeps_error_type(client):
+    responses.get(BASE_URL + "/x", status=403, body="<html>Forbidden</html>")
+    with pytest.raises(AuthenticationError):
+        client._get("/x")
+
+
+@responses.activate
+def test_json_that_is_not_an_object_is_an_error(client):
+    responses.get(BASE_URL + "/x", json=[1, 2, 3])
+    with pytest.raises(OpenLegError, match="Unexpected"):
+        client._get("/x")

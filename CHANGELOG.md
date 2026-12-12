@@ -2,6 +2,18 @@
 
 <!--next-version-placeholder-->
 
+## v0.2.4 (12/12/2026)
+
+- The API key is hidden in URL-encoded form too, and in `requests`/urllib3
+  debug logs.
+- All request errors (not only connection errors and timeouts) are reported
+  without the URL.
+- Error pages that are not JSON keep their error type (for example a 403
+  HTML page raises `AuthenticationError`).
+- Fix: dates with and without fractional seconds in one table (for example
+  `search_bills` across sessions) no longer fail to parse.
+- Documentation builds without warnings.
+
 ## v0.2.3 (12/12/2026)
 
 - Error messages never show the API key, even if the server echoes the URL.

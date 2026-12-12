@@ -148,8 +148,8 @@ def bills_to_df(items):
     df["chamber"] = df["chamber"].astype("str").str.lower()
     # some resolutions have no sponsor; Int64 keeps whole numbers with missing values
     df["sponsor_id"] = df["sponsor_id"].astype("Int64")
-    df["status_date"] = pd.to_datetime(df["status_date"])
-    df["published"] = pd.to_datetime(df["published"])
+    df["status_date"] = pd.to_datetime(df["status_date"], format="ISO8601")
+    df["published"] = pd.to_datetime(df["published"], format="ISO8601")
     return df
 
 
@@ -181,7 +181,7 @@ def bill_actions_to_df(items):
     """
     df = pd.json_normalize(items, record_path=["actions", "items"])
     df = df.reindex(columns=list(ACTION_COLUMNS)).rename(columns=ACTION_COLUMNS)
-    df["date"] = pd.to_datetime(df["date"])
+    df["date"] = pd.to_datetime(df["date"], format="ISO8601")
     df["chamber"] = df["chamber"].astype("str").str.lower()
     return df
 
@@ -232,7 +232,7 @@ def bill_votes_to_df(bill):
                     "full_name": member["fullName"],
                 })
     df = pd.DataFrame(rows, columns=VOTE_COLUMNS)
-    df["vote_date"] = pd.to_datetime(df["vote_date"])
+    df["vote_date"] = pd.to_datetime(df["vote_date"], format="ISO8601")
     return df
 
 
@@ -301,8 +301,8 @@ def updates_to_df(items):
     """
     df = pd.json_normalize(items)
     df = df.reindex(columns=list(UPDATE_COLUMNS)).rename(columns=UPDATE_COLUMNS)
-    df["source_time"] = pd.to_datetime(df["source_time"])
-    df["processed_time"] = pd.to_datetime(df["processed_time"])
+    df["source_time"] = pd.to_datetime(df["source_time"], format="ISO8601")
+    df["processed_time"] = pd.to_datetime(df["processed_time"], format="ISO8601")
     return df
 
 
@@ -332,8 +332,8 @@ def calendars_to_df(items):
     """
     df = pd.json_normalize(items)
     df = df.reindex(columns=list(CALENDAR_COLUMNS)).rename(columns=CALENDAR_COLUMNS)
-    df["date"] = pd.to_datetime(df["date"])
-    df["released"] = pd.to_datetime(df["released"])
+    df["date"] = pd.to_datetime(df["date"], format="ISO8601")
+    df["released"] = pd.to_datetime(df["released"], format="ISO8601")
     return df
 
 
@@ -434,5 +434,5 @@ def law_tree_to_df(root):
 
     walk(root, 0, None)
     df = pd.DataFrame(rows)
-    df["active_date"] = pd.to_datetime(df["active_date"])
+    df["active_date"] = pd.to_datetime(df["active_date"], format="ISO8601")
     return df

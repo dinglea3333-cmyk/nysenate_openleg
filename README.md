@@ -127,7 +127,10 @@ All errors raised by the package are subclasses of `OpenLegError`:
 | `ServerError` | the server still fails after all retries (5xx) |
 
 Error messages never include the request URL, because the URL contains
-your API key.
+your API key. If the server's message contains the key anyway (as it is or
+URL-encoded), it is replaced with `***`. The same happens in debug logs:
+`requests` logs every URL at DEBUG level, and the package removes the key
+from those lines.
 
 Bad input is caught before any request is sent, with a `ValueError`, for
 example an even session year (`2024`: sessions start in odd years) or a

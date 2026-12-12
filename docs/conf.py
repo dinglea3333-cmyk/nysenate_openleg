@@ -22,6 +22,16 @@ extensions = [
     "sphinx.ext.viewcode",
 ]
 autoapi_dirs = ["../src"]
+# Document each object once, in the module that defines it. Without this,
+# objects imported in __init__.py appear twice and Sphinx warns that
+# links like `OpenLegClient` have two targets.
+autoapi_options = [
+    "members",
+    "undoc-members",
+    "show-inheritance",
+    "show-module-summary",
+    "special-members",
+]
 
 # Do not run notebooks when building the docs: the vignette needs an API key,
 # so it is saved with its outputs.

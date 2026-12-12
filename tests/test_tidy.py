@@ -187,3 +187,12 @@ def test_bill_votes_to_df_keeps_two_votes_on_same_day_apart(load):
     assert set(same_day["sequence_no"]) == {1, 2}
     keys = ["vote_date", "vote_type", "committee", "sequence_no", "member_id"]
     assert not df.duplicated(subset=keys).any()  # every row is one member in one vote
+
+
+def test_bills_to_df_parses_mixed_timestamp_formats(load):
+    # older sessions send fractional seconds, newer ones do not
+    items = load("bills_2025.json")["result"]["items"]
+    items[0]["publishedDateTime"] = "2023-05-02T10:00:00.82335"
+    df = bills_to_df(items)
+    assert pd.api.types.is_datetime64_any_dtype(df["published"])
+    assert df["published"].notna().all()
